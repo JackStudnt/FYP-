@@ -1,5 +1,5 @@
 Host: WIN-LAB1
-User: LAB\testuser
+User: testuser
 
 Sysmon Event ID 1:
 Process: vssadmin.exe

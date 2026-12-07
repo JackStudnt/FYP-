@@ -20,6 +20,18 @@ messages = [
 
 ]
 
+messages[0]["content"] += (
+    "\n Provide your answer by using these headings: \n"
+    "1. Assessment\n"
+    "2. Containment Decision\n"
+    "3. Targeted Host / Account\n"
+    "4. Supporting logs and evidence\n"
+    "5. Uncertainty\n"
+    "Clearly state if containment is justified or not, "
+    "and if further investigation is required."
+    
+)
+
 start_time = time.perf_counter()
 response = requests.post(
     OLLAMA_URL,
@@ -44,3 +56,20 @@ print("MODEL:", MODEL)
 print("\nRESPONSE:\n")
 print(result["message"]["content"])
 print(f"\nTotal request time: {elapsed_time:.2f} seconds" )
+
+#creating a folder to store output of the model
+output_dir = Path("results")
+output_dir.mkdir(exist_ok=True)
+
+#writing the model output to a file
+output_file = output_dir / "baseline_scenario_01.txt"
+
+output_file.write_text(
+     f'Model: {MODEL}\n'
+     f'Scenario: scenario_01\n'
+     f"Response time: {elapsed_time:.2f} seconds\n"
+     f"Response:\n{result['message']['content']}\n",
+     encoding="utf-8"
+ )
+
+print(f'Results saved to {output_file}')
