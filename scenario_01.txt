@@ -1,0 +1,14 @@
+Host: WIN-LAB1
+User: LAB\testuser
+
+Sysmon Event ID 1:
+Process: vssadmin.exe
+Command: vssadmin.exe delete shadows /all/quiet
+
+Sysmon Event ID 1:
+Process: C:\Users\testuser\AppData\Roaming\update.exe
+
+Sysmon Event ID 11:
+Process: update.exe
+File Created: C\Users\testuser\Documents\invoice.docx.locked
+

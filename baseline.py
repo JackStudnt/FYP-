@@ -1,8 +1,10 @@
 import requests
 import time
+from pathlib import Path
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "qwen2.5:1.5b"
+logs = Path("scenario_01.txt").read_text(encoding="utf-8")
 
 messages = [
     {
@@ -13,8 +15,8 @@ messages = [
                  "Explain uncertainty and provide a range of possible causes for the suspicious activity.")
 },
 {       "role": "user",
-        "content": (
-            "Explain three indicators of possible ransomeeware activity in windows security logs.")}
+        "content": logs
+    }
 
 ]
 
