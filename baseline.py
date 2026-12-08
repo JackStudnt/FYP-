@@ -34,6 +34,11 @@ messages[0]["content"] += (
     
 )
 
+messages[0]["content"] += (
+    "\n Do not claim events occured unless they appear in the logs."
+    "Provide separate containment reccomednations from recovery actions"
+    )
+
 start_time = time.perf_counter()
 response = requests.post(
     OLLAMA_URL,
