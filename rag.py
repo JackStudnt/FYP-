@@ -13,7 +13,7 @@ def embedding(text):
         "http://localhost:11434/api/embed",
         json={
             "model": "all-minilm", "input": text},
-            timeout=180
+            timeout=300
     )
     response.raise_for_status()
     return response.json()["embeddings"][0]
@@ -22,14 +22,10 @@ client =chromadb.PersistentClient(path="./chroma_db")
 
 
 collection = client.get_or_create_collection(
-    name = "incident_response_guidance",
+    name = "nist_guidance",
     embedding_function = None)
 
-notes = [
-    "Possible ranomsware activity may justify isolating an affected host.",
-    "All containment decisions neeed to consider the availible evidence.",
-    "Legitimate admin activty may look like malcious activity."
-]
+notes = Path("nist_guidance.txt").read_text(encoding="utf-8").strip().split("\n\n")
 
 stored_embeddings = [embedding(note) for note in notes]
 collection.upsert(
