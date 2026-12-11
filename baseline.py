@@ -69,7 +69,7 @@ output_dir = Path("results")
 output_dir.mkdir(exist_ok=True)
 
 #writing the model output to a file
-output_file = output_dir / "rag_scenario_01.txt"
+output_file = output_dir / "baseline_scenario_01.txt"
 
 output_file.write_text(
      f'Model: {MODEL}\n'
